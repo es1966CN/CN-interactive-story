@@ -11,6 +11,7 @@ age = int(input("How old is your character? "))
 health = 100
 gold = 20
 hasKey = False
+inventory = []
  
 # Display the character profile
 print(f"\n=== YOUR CHARACTER ===")
@@ -31,37 +32,43 @@ print("Your adventure is about to begin!")
 # ==========================================
  
 # Introduce the scene to the player
+
+def cell():
  
-print("\nYou wake up in a dark castle cell.")
-print("You can see a door, a window and an old bed.")
- 
-choice = input("\nInvestigate the door, window or bed?").lower()
- 
-if choice == "door":
-    print("You walk towards the door.")
-    print("You try the handle, but it is locked.")
- 
-elif  choice == "window":
-    print("You look through the window.")
-    print("It is too small to escape through")
- 
-elif choice == "bed":
-    print("You look underneath the bed.")
-    print("You find a small Iron Key")
-else:
-    print("You decide not to investigate anything")
+    print("\nYou wake up in a dark castle cell.")
+    print("You can see a door, a window and an old bed.")
+    
+    choice = input("\nChoose to investigate the door, window or bed? ").lower()
+    
+    if choice == "door":
+        print("You walk towards the door.")
+        print("You try the handle, but it is locked. You will need a key to open it")
+    
+    elif  choice == "window":
+        print("You look through the window.")
+        print("It is too small to escape through")
+    
+    elif choice == "bed":
+        print("You look underneath the bed.")
+        print("You find a small Iron Key")
+        inventory.append("Iron Key")
+
+        print(f"\nA key has been added to your inventory: {inventory}")
+        print("You use the key to unlock the door")
+    else:
+        print("You decide not to investigate anything")
+
+cell()
  
 # ==========================================
 # ESCAPE THE CASTLE - SCENE 2: THE CORRIDOR
 # ==========================================
  
-inventory = ["Iron Key"]
- 
 # Introduce the scene
 print("\nYou enter a long, dark corridor.")
 print("You notice an old wooden cabinet.")
  
-choice = input("Do you open the cabinet? yes/no:").lower()
+choice = input("Do you want to open the cabinet? yes/no: ").lower()
  
 if choice == "yes":
     print("You open the cabinet")
